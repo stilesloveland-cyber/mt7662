@@ -28,5 +28,10 @@ sed -i 's/# CONFIG_PACKAGE_kmod-usb3 is not set/CONFIG_PACKAGE_kmod-usb3=y/' .co
 sed -i 's/# CONFIG_PACKAGE_kmod-usb-ohci is not set/CONFIG_PACKAGE_kmod-usb-ohci=y/' .config
 sed -i 's/# CONFIG_PACKAGE_kmod-usb-uhci is not set/CONFIG_PACKAGE_kmod-usb-uhci=y/' .config
 
+
+# 补充 USB 以太网/CDC 驱动（防兼容问题）
+sed -i 's/# CONFIG_PACKAGE_kmod-usb-net is not set/CONFIG_PACKAGE_kmod-usb-net=y/' .config
+sed -i 's/# CONFIG_PACKAGE_kmod-usb-net-cdc-ether is not set/CONFIG_PACKAGE_kmod-usb-net-cdc-ether=y/' .config
+
 # 强制 defconfig 生效配置
 make defconfig
